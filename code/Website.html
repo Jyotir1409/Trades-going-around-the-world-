@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live global market indexes, stock prices, and trending trading news.">
+    <title>MarketPulse — Global Trading News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="MarketPulse home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Market<span>Pulse</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="active" href="#overview">Overview</a>
+            <a href="#markets">Markets</a>
+            <a href="#news">News</a>
+            <a href="#watchlist">Watchlist</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-button" id="searchToggle" type="button" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </button>
+            <button class="profile-button" type="button" aria-label="Open profile">MP</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="market-strip" id="markets" aria-label="Live market summary">
+            <div class="strip-status"><span class="live-dot"></span><span id="marketStatus">Market update</span></div>
+            <div class="ticker-track" id="tickerTrack"></div>
+        </section>
+
+        <div class="page-shell">
+            <section class="hero" id="overview">
+                <div>
+                    <p class="eyebrow">MARKET OVERVIEW</p>
+                    <h1>Global markets, <span>at a glance.</span></h1>
+                </div>
+                <div class="market-time">
+                    <span id="marketDate">Loading market date</span>
+                    <strong id="marketClock">--:--:-- UTC</strong>
+                </div>
+            </section>
+
+            <section class="index-grid" id="indexGrid" aria-label="Major market indexes"></section>
+
+            <section class="dashboard-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">MARKET CHART</p>
+                            <h2 id="chartTitle">S&amp;P 500</h2>
+                        </div>
+                        <div class="range-buttons" aria-label="Chart range">
+                            <button type="button" data-range="1d" class="active">1D</button>
+                            <button type="button" data-range="5d">1W</button>
+                            <button type="button" data-range="1mo">1M</button>
+                            <button type="button" data-range="1y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-summary">
+                        <strong id="chartPrice">—</strong>
+                        <span id="chartChange">Loading</span>
+                    </div>
+                    <div class="chart-wrap" id="chartWrap">
+                        <canvas id="marketChart" aria-label="S&P 500 market chart"></canvas>
+                    </div>
+                </article>
+
+                <aside class="panel movers-panel" id="watchlist">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">TOP MOVERS</p>
+                            <h2>Most active</h2>
+                        </div>
+                        <button class="text-button" id="refreshQuotes" type="button">Refresh</button>
+                    </div>
+                    <div class="stock-list" id="stockList"></div>
+                </aside>
+            </section>
+
+            <section class="news-section" id="news">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LATEST STORIES</p>
+                        <h2>Trending market news</h2>
+                    </div>
+                    <div class="search-box" id="searchBox">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+                        <input id="newsSearch" type="search" placeholder="Search news" aria-label="Search market news">
+                    </div>
+                </div>
+                <div class="news-grid" id="newsGrid">
+                    <div class="loading-card">Loading market news…</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+:root {
+    --ink: #0b1526;
+    --muted: #667085;
+    --line: #e8edf3;
+    --green: #13a67d;
+    --green-soft: #edf8f4;
+    --red: #dc5a67;
+    --red-soft: #fff0f1;
+    --blue: #315df5;
+    --panel: #ffffff;
+    --background: #f5f7fa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-width: 320px;
+    color: var(--ink);
+    background: var(--background);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.topbar {
+    height: 72px;
+    padding: 0 clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font: 800 20px "Manrope", sans-serif;
+}
+
+.brand > span:last-child span { color: var(--green); }
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding-bottom: 8px;
+    background: var(--ink);
+}
+
+.brand-mark span { width: 4px; border-radius: 4px; background: #fff; }
+.brand-mark span:nth-child(1) { height: 8px; }
+.brand-mark span:nth-child(2) { height: 15px; background: #55d7ad; }
+.brand-mark span:nth-child(3) { height: 11px; }
+
+.main-nav {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: #667085;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a.active { color: var(--ink); border-bottom-color: var(--green); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.icon-button, .profile-button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #344054;
+}
+
+.icon-button:hover { background: #f2f4f7; }
+.icon-button svg, .search-box svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.profile-button {
+    margin-left: 4px;
+    color: #fff;
+    background: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.market-strip {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #101a2b;
+    color: #fff;
+}
+
+.strip-status {
+    height: 42px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 clamp(20px, 5vw, 72px);
+    background: #0a1120;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #52d1a7;
+    box-shadow: 0 0 0 4px rgba(82, 209, 167, .12);
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 28px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ticker-track::-webkit-scrollbar { display: none; }
+.ticker-item { font-size: 12px; }
+.ticker-item strong { margin-right: 8px; }
+.ticker-item .positive { color: #55d7ad; }
+.ticker-item .negative { color: #ff8993; }
+
+.page-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 38px clamp(20px, 5vw, 72px) 64px;
+}
+
+.hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: #98a2b3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.hero h1, .section-heading h2, .panel-heading h2 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+}
+
+.hero h1 { font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.04em; }
+.hero h1 span { color: #98a2b3; }
+
+.market-time { text-align: right; }
+.market-time span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 13px; }
+.market-time strong { font-size: 13px; }
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.index-card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, .025);
+}
+
+.index-card {
+    min-height: 118px;
+    padding: 18px;
+    position: relative;
+}
+
+.index-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.index-card h3 { margin: 0; color: #475467; font-size: 13px; }
+.index-card .value { display: block; margin-top: 13px; font: 800 21px "Manrope", sans-serif; }
+
+.change {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.change.positive { color: #087c5b; background: var(--green-soft); }
+.change.negative { color: #b93543; background: var(--red-soft); }
+
+.mini-chart {
+    width: 62px;
+    height: 30px;
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(290px, .75fr);
+    gap: 14px;
+}
+
+.panel { padding: 22px; }
+.panel-heading, .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-heading h2, .section-heading h2 { font-size: 18px; }
+
+.range-buttons {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #f4f6f8;
+}
+
+.range-buttons button {
+    min-width: 38px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    color: #667085;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.range-buttons button.active { color: var(--ink); background: #fff; box-shadow: 0 1px 4px rgba(16,24,40,.08); }
+
+.chart-summary { margin-top: 18px; display: flex; align-items: baseline; gap: 10px; }
+.chart-summary strong { font: 800 28px "Manrope", sans-serif; }
+.chart-summary span { font-size: 12px; font-weight: 800; }
+.chart-wrap { height: 270px; margin-top: 10px; }
+#marketChart { width: 100%; height: 100%; }
+
+.text-button {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.stock-list { margin-top: 12px; }
+.stock-row {
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f0f2f5;
+}
+.stock-row:last-child { border-bottom: 0; }
+
+.stock-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f2f4f7;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.stock-name strong, .stock-name span { display: block; }
+.stock-name strong { font-size: 13px; }
+.stock-name span { margin-top: 2px; color: #98a2b3; font-size: 11px; }
+.stock-price { text-align: right; }
+.stock-price strong, .stock-price span { display: block; }
+.stock-price strong { font-size: 13px; }
+.stock-price span { margin-top: 3px; font-size: 11px; font-weight: 800; }
+
+.news-section { margin-top: 38px; }
+.section-heading { margin-bottom: 16px; }
+.search-box {
+    width: 210px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+.search-box svg { width: 16px; color: #98a2b3; }
+.search-box input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.news-card {
+    min-height: 174px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.news-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,24,40,.08); }
+.news-card .source { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.news-card h3 { margin: 10px 0 18px; font: 700 16px/1.45 "Manrope", sans-serif; }
+.news-card time { color: #98a2b3; font-size: 11px; }
+.loading-card { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--muted); background: #fff; border-radius: 12px; }
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    transform: translateY(100px);
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--ink);
+    font-size: 12px;
+    opacity: 0;
+    transition: .25s ease;
+    z-index: 30;
+}
+.toast.visible { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 1050px) {
+    .main-nav { display: none; }
+    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+    .topbar { height: 62px; }
+    .header-actions .icon-button:nth-child(2) { display: none; }
+    .market-strip { align-items: stretch; }
+    .strip-status { padding: 0 20px; font-size: 10px; }
+    .ticker-track { gap: 18px; padding: 0 16px; }
+    .page-shell { padding-top: 28px; }
+    .hero { align-items: flex-start; }
+    .market-time { display: none; }
+    .index-grid { grid-template-columns: 1fr; }
+    .index-card { min-height: 104px; }
+    .chart-wrap { height: 220px; }
+    .panel { padding: 16px; }
+    .range-buttons button { min-width: 32px; }
+    .section-heading { align-items: flex-end; }
+    .search-box { width: 155px; }
+    .news-grid { grid-template-columns: 1fr; }
+}
